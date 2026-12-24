@@ -131,7 +131,7 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
 <section class="band" id="method" style="background:var(--soft)">
  <div class="wrap read">
   <h2>Method</h2>
-  <p>The closed-form corrections C1 and C2 of a merged slot (<a href="https://openreview.net/forum?id=ZdNepVDpMe">A Surrogate Distribution Perspective on Key-Value Cache Merging</a>, ICLR 2027) are exact for two tokens but degrade as more tokens are merged. We keep the closed form and add two terms. For the score, a small per-layer network predicts a residual from the slot's statistics and a 24-d code of its keys:</p>
+  <p>The closed-form corrections of a merged slot from <a href="https://openreview.net/forum?id=ZdNepVDpMe">A Surrogate Distribution Perspective on Key-Value Cache Merging</a> (ICLR 2027), the two-atom variant C1 and the logit variant C2, are exact for two tokens but degrade as more tokens are merged. We keep the closed form and add two terms. For the score, a small per-layer network predicts a residual from the slot's statistics and a 24-d code of its keys:</p>
   <div class="eq">$$s(q)=s_0(q)+\tfrac{1}{\sqrt d}\,w^\top q+\beta,\qquad (w,\beta)=g([f,c]).$$</div>
   <p>For the value, a slot keeps a rank-4 factorisation of its value–key covariance, updated at every merge:</p>
   <div class="eq">$$v(q)=\mu_v+\tfrac{1}{\sqrt d}\sum_{t=1}^{4}\big(b_t^\top q\big)\,u_t .$$</div>
@@ -151,7 +151,7 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
     <tbody id="main"></tbody>
    </table>
   </div>
-  <p class="tcap">Video QA accuracy (%) at 10% of the cache; best compressed result highlighted. C1 and C2: <a href="https://openreview.net/forum?id=ZdNepVDpMe">A Surrogate Distribution Perspective on Key-Value Cache Merging</a>.</p>
+  <p class="tcap">Video QA accuracy (%) at 10% of the cache; best compressed result highlighted. C1 and C2: the two-atom and logit variants of <a href="https://openreview.net/forum?id=ZdNepVDpMe">A Surrogate Distribution Perspective on Key-Value Cache Merging</a>.</p>
 
   <figure style="margin-top:36px">
    <div class="fig"><img src="static/video_main.png" width="2081" height="909" alt="Accuracy against relative cache size (0.1 to 1, log scale) for LLaVA-OV-7B and Qwen3-VL-8B on three video benchmarks; L-C1 and L-C2 lie above all baselines at 10% cache."></div>
